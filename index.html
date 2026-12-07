@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faded Laces">
 <meta property="og:title" content="Faded Laces Barbershop &amp; Shoe Store | Newport, KY">
-<meta property="og:description" content="Fresh fades. Fresh kicks. Northern Kentucky's first &amp; only barbershop and shoe store. Book online and save up to 10%.">
+<meta property="og:description" content="Fresh fades. Fresh kicks. Northern Kentucky's first &amp; only barbershop and shoe store. Book your next cut online in seconds.">
 <meta property="og:url" content="https://fadedlaces.com/">
 <meta property="og:image" content="https://fadedlaces.com/photo-09.jpg">
 <meta property="og:image:alt" content="Faded Laces and SNKR DEPT storefront at 621 Monmouth St, Newport, KY">
@@ -504,6 +504,10 @@ img { display: block; max-width: 100%; }
 .size-picker.needs-size .size-label { color: #ff5a5a; }
 @keyframes size-nudge { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .size-note { font-size: 0.78rem; color: var(--muted); margin: -0.2rem 0 1rem; }
+.product-card.is-sold-out .product-photo img { opacity: 0.55; }
+.sold-badge { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--black); color: var(--white); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.sold-note { color: var(--muted); font-size: 0.85rem; margin-top: auto; }
+.product-photo-light img { object-fit: contain; }
 .cart-item-size { color: var(--green); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.15rem; }
 .footer-credit a { color: var(--muted); }
 
@@ -652,10 +656,64 @@ img { display: block; max-width: 100%; }
 .footer-bottom a:hover { color: var(--green); }
 .footer-bottom { text-align: center; padding: 1.3rem 1.5rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.4rem; }
 
+/* ===== Hero photo blended into the background (like the Ace of Fades site) ===== */
+.hero-inner { position: static; min-height: clamp(520px, calc(100vh - 110px), 760px); align-items: center; }
+.hero-text { position: relative; z-index: 2; padding: 2rem 0; }
+.hero-image { position: absolute; top: 0; right: 0; bottom: 0; width: min(56vw, 820px); z-index: 1; pointer-events: none; }
+.hero-image img {
+  width: 100%; height: 100%; aspect-ratio: auto;
+  object-fit: cover; object-position: center 30%;
+  border: none; border-radius: 0; box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 14%, rgba(0,0,0,0.7) 32%, #000 55%);
+          mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 14%, rgba(0,0,0,0.7) 32%, #000 55%);
+}
+
+/* ===== Cuts gallery: staggered collage ===== */
+.cuts-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(170px, 19vw, 250px);
+  grid-auto-flow: dense;
+  gap: 0.9rem;
+}
+.cuts-gallery img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: center 30%;
+  border-radius: 16px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.cuts-gallery img:nth-child(1), .cuts-gallery img:nth-child(4) { grid-row: span 2; }
+.cuts-gallery img:nth-child(4) { margin-top: 2.2rem; height: calc(100% - 2.2rem); }
+.cuts-gallery img[src="photo-07.jpg"] { object-position: center 22%; }
+.cuts-gallery img:nth-child(1) { margin-bottom: 2.2rem; height: calc(100% - 2.2rem); }
+.cuts-gallery img:hover { transform: translateY(-4px) scale(1.015); border-color: rgba(23,224,95,0.55); box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(23,224,95,0.25); }
+
+/* ===== Services ticker ===== */
+.fl-ticker { background: var(--green); color: var(--black); overflow: hidden; position: relative; border-top: 1px solid rgba(10,12,10,0.25); border-bottom: 1px solid rgba(10,12,10,0.25); }
+.fl-ticker::before, .fl-ticker::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; z-index: 1; pointer-events: none; }
+.fl-ticker::before { left: 0; background: linear-gradient(to right, var(--green), transparent); }
+.fl-ticker::after { right: 0; background: linear-gradient(to left, var(--green), transparent); }
+.fl-ticker-track { display: flex; width: max-content; animation: fl-tick 45s linear infinite; }
+.fl-ticker:hover .fl-ticker-track { animation-play-state: paused; }
+.fl-ticker-set { display: flex; }
+.fl-ticker span { font-family: "Bebas Neue", "Inter", sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.9rem); letter-spacing: 0.04em; line-height: 1; padding: 0.8rem 0; white-space: nowrap; }
+.fl-ticker span::after { content: "\2702"; display: inline-block; font-size: 0.75em; margin: 0 1em; transform: translateY(-0.06em) rotate(-90deg); opacity: 0.8; }
+@keyframes fl-tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .fl-ticker-track { animation: none; width: auto; justify-content: center; }
+  .fl-ticker-set { flex-wrap: wrap; justify-content: center; padding: 0 1rem; }
+  .fl-ticker-set + .fl-ticker-set { display: none; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-image { order: -1; max-width: 420px; margin: 0 auto; }
+  .hero-inner { grid-template-columns: 1fr; min-height: 0; padding-top: 0; gap: 0; }
+  .hero-image { position: relative; order: -1; width: auto; margin: 0 -1.5rem; height: clamp(260px, 62vw, 460px); }
+  .hero-image img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .hero-text { padding-top: 0; margin-top: -2.5rem; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .shop-inner { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
@@ -692,7 +750,9 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 720px) {
-  .cuts-gallery { grid-template-columns: repeat(3, 1fr); }
+  .cuts-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 44vw, 230px); gap: 0.6rem; }
+  .cuts-gallery img:nth-child(4) { margin-top: 0; height: 100%; }
+  .cuts-gallery img:nth-child(1) { margin-bottom: 0; height: 100%; }
   .services-grid { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; }
   .section { padding: 3.5rem 1.5rem; }
@@ -701,7 +761,6 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 480px) {
-  .cuts-gallery { grid-template-columns: repeat(2, 1fr); }
   .hero-buttons { flex-direction: column; }
   .hero-buttons .btn { text-align: center; }
   .product-grid { grid-template-columns: 1fr; }
@@ -763,90 +822,87 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<div class="amenities-strip">
-  <div class="amenities-inner">
-    <span class="amenity">Parking Available</span>
-    <span class="amenity">Child-Friendly</span>
-    <span class="amenity">Free Wi-Fi</span>
-  </div>
+<!-- ===== Services ticker (replaces the amenities strip) ===== -->
+<div class="fl-ticker" role="region" aria-label="At Faded Laces: Haircuts, Haircut + Beard Trim, Kids Cuts, Presidential Service, Head Shaves, Line-Ups, Hot Towels, Facials, Sneakers: Buy / Sell / Trade, Faded Laces Apparel, Parking Available, Child-Friendly, Free Wi-Fi">
+  <div class="fl-ticker-track" aria-hidden="true"><div class="fl-ticker-set"><span>Haircuts</span><span>Haircut + Beard Trim</span><span>Kids Cuts</span><span>Presidential Service</span><span>Head Shaves</span><span>Line-Ups</span><span>Hot Towels</span><span>Facials</span><span>Sneakers: Buy · Sell · Trade</span><span>Faded Laces Apparel</span><span>Parking Available</span><span>Child-Friendly</span><span>Free Wi-Fi</span></div><div class="fl-ticker-set"><span>Haircuts</span><span>Haircut + Beard Trim</span><span>Kids Cuts</span><span>Presidential Service</span><span>Head Shaves</span><span>Line-Ups</span><span>Hot Towels</span><span>Facials</span><span>Sneakers: Buy · Sell · Trade</span><span>Faded Laces Apparel</span><span>Parking Available</span><span>Child-Friendly</span><span>Free Wi-Fi</span></div></div>
 </div>
 
 <section id="services" class="section">
   <div class="section-heading">
     <p class="section-kicker">Popular Services</p>
     <h2>Cuts &amp; Care</h2>
-    <p class="section-sub">Save up to 10% booking online through Booksy. Prices shown reflect the current online discount.</p>
+    <p class="section-sub">Book your spot online through Booksy in a few taps.</p>
   </div>
 
   <div class="cuts-gallery">
     <img src="photo-03.jpg" alt="Clean fade haircut at Faded Laces">
     <img src="photo-04.jpg" alt="Curly fade haircut at Faded Laces">
     <img src="photo-05.jpg" alt="Textured fade with cross earring at Faded Laces">
+    <img src="photo-08.jpg" alt="Fade in front of the sneaker wall at Faded Laces">
     <img src="photo-06.jpg" alt="Beard fade at Faded Laces">
     <img src="photo-07.jpg" alt="Sharp lineup at Faded Laces">
-    <img src="photo-08.jpg" alt="Fade in front of the sneaker wall at Faded Laces">
   </div>
 
   <div class="services-grid">
     <div class="service-card featured">
       <h3>Haircut</h3>
       <p class="svc-time">30 min</p>
-      <p class="price"><span class="was">$45.00</span><span class="now">$40.50</span></p>
+      <p class="price"><span class="now">$45.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card featured">
       <h3>Haircut + Beard Trim</h3>
       <p class="svc-time">45 min</p>
-      <p class="price"><span class="was">$60.00</span><span class="now">$54.00</span></p>
+      <p class="price"><span class="now">$60.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card featured">
       <h3>Kids Haircut <span class="svc-note">(10 &amp; under)</span></h3>
       <p class="svc-time">30 min</p>
-      <p class="price"><span class="was">$35.00</span><span class="now">$31.50</span></p>
+      <p class="price"><span class="now">$35.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Presidential Service</h3>
       <p class="svc-desc">Haircut, beard trim/shave, shampoo, conditioner, hot towel &amp; facial.</p>
       <p class="svc-time">1 hr</p>
-      <p class="price"><span class="was">$100.00</span><span class="now">$90.00</span></p>
+      <p class="price"><span class="now">$100.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Head Shave</h3>
       <p class="svc-desc">Clean bald head shave with hot towel &amp; straight razor.</p>
       <p class="svc-time">45 min</p>
-      <p class="price"><span class="was">$50.00</span><span class="now">$45.00</span></p>
+      <p class="price"><span class="now">$50.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Beard Shave / Trim</h3>
       <p class="svc-time">15 min</p>
-      <p class="price"><span class="was">$20.00</span><span class="now">$18.00</span></p>
+      <p class="price"><span class="now">$20.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Line Up</h3>
       <p class="svc-time">15 min</p>
-      <p class="price"><span class="was">$20.00</span><span class="now">$18.00</span></p>
+      <p class="price"><span class="now">$20.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Facial</h3>
-      <p class="price"><span class="was">$30.00</span><span class="now">$27.00</span></p>
+      <p class="price"><span class="now">$30.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Hot Towel</h3>
       <p class="svc-time">5 min</p>
-      <p class="price"><span class="was">$10.00</span><span class="now">$9.00</span></p>
+      <p class="price"><span class="now">$10.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
     <div class="service-card">
       <h3>Shampoo / Conditioner</h3>
       <p class="svc-time">5 min</p>
-      <p class="price"><span class="was">$10.00</span><span class="now">$9.00</span></p>
+      <p class="price"><span class="now">$10.00</span></p>
       <a class="btn btn-primary btn-sm" href="https://booksy.com/en-us/1455377_faded-laces-newport-ky_barber-shop_20834_newport#ba_s=seo" target="_blank" rel="noopener">Book</a>
     </div>
   </div>
@@ -872,12 +928,20 @@ img { display: block; max-width: 100%; }
     </div>
   </div>
 
-  <div class="apparel-block">
+  <div class="apparel-block" id="sneakers-block" hidden>
+    <div class="apparel-heading">
+      <h3>SNKR DEPT — Shop</h3>
+      <p class="section-sub">Pairs in the shop right now. Pickup only at our Newport, KY location. All sales are final — no refunds.</p>
+    </div>
+    <div class="product-grid" id="sneaker-grid"></div>
+  </div>
+
+  <div class="apparel-block" id="apparel-block">
     <div class="apparel-heading">
       <h3>Faded Laces Apparel — Shop</h3>
       <p class="section-sub">Pickup only at our Newport, KY location. All sales are final — no refunds.</p>
     </div>
-    <div class="product-grid">
+    <div class="product-grid" id="apparel-grid">
 
       <div class="product-card" data-id="hoodie">
         <div class="product-photo">
@@ -1203,8 +1267,9 @@ img { display: block; max-width: 100%; }
   function isValidKey(key) {
     var k = parseKey(key);
     var p = PRODUCTS[k.id];
-    if (!p) return false;
-    return p.sized ? !!k.size : !k.size;
+    if (!p || p.soldOut) return false;
+    if (!p.sized) return !k.size;
+    return !!k.size && (!p.sizes || p.sizes.indexOf(k.size) !== -1);
   }
 
   var cart = {};
@@ -1215,6 +1280,11 @@ img { display: block; max-width: 100%; }
   }
 
   function money(n) { return '$' + n.toFixed(2); }
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   function renderCart() {
     var itemsEl = document.getElementById('cart-items');
@@ -1229,17 +1299,17 @@ img { display: block; max-width: 100%; }
       var qty = cart[id];
       totalQty += qty;
       subtotal += p.price * qty;
-      html += '<div class="cart-item" data-id="' + id + '">' +
-        '<div class="cart-item-info"><p class="cart-item-name">' + p.name + '</p>' +
-          (k.size ? '<p class="cart-item-size">Size ' + k.size + '</p>' : '') +
+      html += '<div class="cart-item" data-id="' + esc(id) + '">' +
+        '<div class="cart-item-info"><p class="cart-item-name">' + esc(p.name) + '</p>' +
+          (k.size ? '<p class="cart-item-size">Size ' + esc(k.size) + '</p>' : '') +
           '<p class="cart-item-price">' + money(p.price) + ' each</p></div>' +
         '<div class="cart-item-controls">' +
           '<div class="qty-stepper qty-stepper-sm">' +
-            '<button type="button" class="qty-btn" data-cart-action="dec" data-id="' + id + '" aria-label="Decrease quantity">&minus;</button>' +
+            '<button type="button" class="qty-btn" data-cart-action="dec" data-id="' + esc(id) + '" aria-label="Decrease quantity">&minus;</button>' +
             '<span class="qty-display">' + qty + '</span>' +
-            '<button type="button" class="qty-btn" data-cart-action="inc" data-id="' + id + '" aria-label="Increase quantity">+</button>' +
+            '<button type="button" class="qty-btn" data-cart-action="inc" data-id="' + esc(id) + '" aria-label="Increase quantity">+</button>' +
           '</div>' +
-          '<button type="button" class="cart-remove" data-cart-action="remove" data-id="' + id + '" aria-label="Remove item">&times;</button>' +
+          '<button type="button" class="cart-remove" data-cart-action="remove" data-id="' + esc(id) + '" aria-label="Remove item">&times;</button>' +
         '</div>' +
       '</div>';
     });
@@ -1269,7 +1339,9 @@ img { display: block; max-width: 100%; }
     renderCart();
   });
 
-  document.querySelectorAll('.product-card').forEach(function (card) {
+  function wireCard(card) {
+    if (card.getAttribute('data-wired')) return;
+    card.setAttribute('data-wired', '1');
     var mainImg = card.querySelector('.product-main-img');
     var thumbBtns = card.querySelectorAll('.thumb-btn');
     thumbBtns.forEach(function (btn) {
@@ -1300,6 +1372,7 @@ img { display: block; max-width: 100%; }
     }
 
     var qtyInput = card.querySelector('.qty-input');
+    if (!qtyInput) return;  /* sold out: no cart controls */
     card.querySelector('[data-action="inc"]').addEventListener('click', function () {
       qtyInput.value = Math.min(10, (parseInt(qtyInput.value, 10) || 1) + 1);
     });
@@ -1322,7 +1395,8 @@ img { display: block; max-width: 100%; }
       btnEl.textContent = 'Added!';
       setTimeout(function () { btnEl.textContent = original; }, 1400);
     });
-  });
+  }
+  document.querySelectorAll('.product-card').forEach(wireCard);
 
   function openCart() {
     document.getElementById('cart-drawer').classList.add('open');
@@ -1447,6 +1521,84 @@ img { display: block; max-width: 100%; }
   });
 
   renderCart();
+
+  /* ===== Shop items from the owner dashboard =====
+     The cards above are the built-in backup. When the live list loads, the
+     shop shows exactly what the owner has in the dashboard (Shop items). */
+  var SUPABASE_URL = 'https://zrjxmmozwhspkcfgktiq.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_gP9zNXvJtQFDFQCBDV7CpA_xF_xvXRc'; /* publishable key: safe to be public */
+
+  function cardHtml(p) {
+    var imgs = p.images;
+    var h = '<div class="product-card' + (p.soldOut ? ' is-sold-out' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<div class="product-photo' + (p.lightBg ? ' product-photo-light' : '') + '">' +
+        '<img class="product-main-img" src="' + esc(imgs[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        (p.soldOut ? '<span class="sold-badge">Sold out</span>' : '') +
+      '</div>';
+    if (imgs.length > 1) {
+      h += '<div class="product-thumbs">' + imgs.map(function (u, i) {
+        return '<button type="button" class="thumb-btn' + (i === 0 ? ' active' : '') + '" data-img="' + esc(u) + '" aria-label="View photo ' + (i + 1) + '">' +
+          '<img src="' + esc(u) + '" alt="" loading="lazy"></button>';
+      }).join('') + '</div>';
+    }
+    h += '<h3>' + esc(p.name) + '</h3>' +
+      (p.description ? '<p class="svc-desc">' + esc(p.description) + '</p>' : '') +
+      '<p class="price"><span class="now">' + money(p.price) + '</span></p>';
+    if (p.soldOut) {
+      h += '<p class="sold-note">Sold out for now. Follow us on Instagram for restocks.</p>';
+    } else {
+      if (p.sized) {
+        h += '<div class="size-picker"><span class="size-label">Size: <strong class="size-current">Select a size</strong></span><div class="size-options">' +
+          p.sizes.map(function (z) { return '<button type="button" class="size-btn" data-size="' + esc(z) + '">' + esc(z) + '</button>'; }).join('') +
+          '</div></div>';
+      }
+      h += '<div class="qty-row"><div class="qty-stepper">' +
+        '<button type="button" class="qty-btn" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
+        '<input type="number" class="qty-input" value="1" min="1" max="10" inputmode="numeric" aria-label="Quantity">' +
+        '<button type="button" class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>' +
+        '</div><button type="button" class="btn btn-primary btn-sm add-to-cart-btn">Add to Cart</button></div>';
+    }
+    return h + '</div>';
+  }
+
+  function showLiveShop(rows) {
+    var list = [];
+    rows.forEach(function (r) {
+      var price = Number(r.price);
+      var images = (r.images || []).filter(function (u) { return typeof u === 'string' && u.indexOf('https://') === 0; });
+      if (!r.id || !r.name || !isFinite(price) || !images.length) return;
+      var sizes = (r.sizes || []).filter(function (z) { return z && String(z).indexOf('|') === -1; });
+      list.push({
+        id: String(r.id), category: r.category === 'sneakers' ? 'sneakers' : 'apparel',
+        name: r.name, description: r.description || '', price: price, images: images,
+        sizes: sizes, sized: sizes.length > 0, lightBg: !!r.light_bg, soldOut: !!r.sold_out
+      });
+    });
+    var next = {};
+    list.forEach(function (p) { next[p.id] = { name: p.name, price: p.price, sized: p.sized, sizes: p.sizes, soldOut: p.soldOut }; });
+    PRODUCTS = next;
+
+    var sneakers = list.filter(function (p) { return p.category === 'sneakers'; });
+    var apparel = list.filter(function (p) { return p.category === 'apparel'; });
+    document.getElementById('sneaker-grid').innerHTML = sneakers.map(cardHtml).join('');
+    document.getElementById('sneakers-block').hidden = !sneakers.length;
+    document.getElementById('apparel-grid').innerHTML = apparel.map(cardHtml).join('');
+    document.getElementById('apparel-block').hidden = !apparel.length && !!sneakers.length;
+    if (!list.length) {
+      document.getElementById('apparel-grid').innerHTML = '<p class="section-sub">New drops are on the way. Follow us on Instagram to see them first.</p>';
+    }
+    document.querySelectorAll('.product-card').forEach(wireCard);
+    renderCart();
+  }
+
+  fetch(SUPABASE_URL + '/rest/v1/products?select=id,category,name,description,price,sizes,images,light_bg,sold_out&hidden=eq.false&order=sort.asc,created_at.desc', {
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function (rows) {
+    if (Array.isArray(rows)) showLiveShop(rows);
+  }).catch(function () { /* offline or not set up yet: keep the built-in items */ });
 </script>
 
 </body>

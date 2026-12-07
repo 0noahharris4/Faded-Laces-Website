@@ -60,6 +60,9 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.5; }
 .reach { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .reach b { color: var(--white); font-size: 20px; font-family: "Bebas Neue"; letter-spacing: 1px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.photo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.photo-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.photo-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .photo-drop { border: 1.5px dashed rgba(255,255,255,.2); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; }
 .photo-drop:hover { border-color: var(--green); }
 .photo-drop img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
@@ -104,6 +107,68 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.5; }
 .sheet p { color: var(--muted); line-height: 1.5; font-size: 15px; }
 .sheet .actions .btn { flex: 1; }
 
+/* Tabs */
+.tabs { display: flex; gap: 6px; background: var(--near); border: 1px solid var(--border); border-radius: 999px; padding: 5px; margin-bottom: 22px; width: fit-content; max-width: 100%; }
+.tab { background: transparent; color: var(--muted); border: none; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--green); color: var(--black); }
+.tab:not([aria-selected="true"]):hover { color: var(--white); }
+
+/* Shop items */
+.shop-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+.shop-head h2 { font-size: 34px; line-height: 1; }
+.shop-head p { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; max-width: 560px; }
+.cat-title { font-family: "Bebas Neue"; font-size: 24px; letter-spacing: 1px; color: var(--green); margin: 22px 0 6px; }
+.p-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.p-item .thumb { width: 64px; height: 64px; border-radius: 10px; background: var(--near); object-fit: cover; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+.p-item .thumb.light { background: #f5f5f2; object-fit: contain; }
+.p-item b { display: block; font-size: 15px; word-break: break-word; }
+.p-item .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.p-item .tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.tag.live { background: rgba(23,224,95,.12); color: var(--green); }
+.tag.hid { background: rgba(255,255,255,.1); color: var(--white); }
+.tag.out { background: rgba(255,176,32,.14); color: var(--amber); }
+.p-btns { display: flex; gap: 6px; align-items: center; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--white); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
+.icon-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+
+/* Item editor */
+.editor-bg { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 40; overflow-y: auto; padding: 24px 16px; }
+.editor { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; max-width: 640px; margin: 0 auto; }
+.editor h2 { font-size: 32px; margin-bottom: 4px; }
+.seg { display: flex; gap: 6px; background: var(--black); border: 1px solid var(--border); border-radius: 999px; padding: 4px; width: fit-content; }
+.seg button { background: transparent; border: none; color: var(--muted); border-radius: 999px; padding: 9px 18px; font-weight: 700; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--green); color: var(--black); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { background: var(--black); color: var(--white); border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.chip:hover { border-color: var(--green); color: var(--green); }
+.size-pv { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.size-pv span { min-width: 40px; text-align: center; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.ph { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4 / 5; background: var(--near); }
+.ph.main { border-color: var(--green); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph.light img { object-fit: contain; background: #f5f5f2; }
+.ph .lbl { position: absolute; left: 6px; top: 6px; background: var(--green); color: var(--black); font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 3px 7px; border-radius: 999px; }
+.ph .ctl { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 6px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.ph .ctl button { background: rgba(0,0,0,.65); color: var(--white); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 6px 9px; cursor: pointer; }
+.add-ph { border: 1.5px dashed rgba(255,255,255,.25); border-radius: 10px; aspect-ratio: 4 / 5; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; padding: 8px; }
+.add-ph:hover { border-color: var(--green); color: var(--green); }
+.check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.45; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--white); font-weight: 500; }
+.check input { width: 20px; height: 20px; accent-color: var(--green); margin-top: 1px; flex: none; }
+.check small { display: block; color: var(--muted); font-size: 12.5px; }
+.btn-danger { background: transparent; color: var(--red); border: 1px solid rgba(255,90,90,.45); }
+.btn-danger:hover { background: rgba(255,90,90,.1); }
+@media (max-width: 560px) {
+  .two { grid-template-columns: 1fr; }
+  .p-item { grid-template-columns: 56px 1fr; }
+  .p-item .thumb { width: 56px; height: 56px; }
+  .p-btns { grid-column: 1 / -1; justify-content: flex-end; }
+  .editor { padding: 18px; }
+}
+
 @media (max-width: 820px) {
   .grid { grid-template-columns: 1fr; }
   .who span { display: none; }
@@ -136,6 +201,11 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.5; }
 
   <!-- Dashboard -->
   <section id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="tab" role="tab" type="button" data-tab="messages" aria-selected="true">Messages</button>
+      <button class="tab" role="tab" type="button" data-tab="shop" aria-selected="false">Shop items</button>
+    </div>
+    <div id="viewMessages">
     <div class="grid">
       <div class="card">
         <div class="reach"><span class="dot"></span><span><b id="reachCount">–</b> phones will get your message</span></div>
@@ -154,9 +224,15 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.5; }
           <div class="hint"><span>Tapping the message in the app opens this link, for example booking or a product.</span></div>
 
           <label>Photo <span class="opt">(optional)</span></label>
-          <div class="photo-drop" id="photoDrop" role="button" tabindex="0">
-            <img id="photoThumb" alt="" hidden>
-            <span id="photoText">Add a photo, like the new shoes or a flyer</span>
+          <div class="photo-row">
+            <img id="photoThumb" alt="Selected photo" hidden>
+            <div>
+              <button type="button" class="btn btn-ghost photo-btn" id="photoDrop">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span id="photoText">Add a photo</span>
+              </button>
+              <div class="hint"><span>Like the new shoes or a flyer.</span></div>
+            </div>
           </div>
           <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
           <button type="button" class="linkbtn" id="removePhoto" hidden>Remove photo</button>
@@ -200,7 +276,73 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.5; }
       <h2>Sent messages</h2>
       <div id="historyList"><div class="empty">Loading…</div></div>
     </div>
+    </div>
+    <div id="viewShop" hidden>
+      <div class="shop-head">
+        <div>
+          <h2>Shop items</h2>
+          <p>Sneakers and apparel in the app's Shop tab. Changes show up in the app the next time a customer opens the Shop tab.</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="addItemBtn">+ Add item</button>
+      </div>
+      <div id="shopMsg" class="msg" hidden></div>
+      <div id="shopList"><div class="empty">Loading…</div></div>
+    </div>
   </section>
+</div>
+
+<!-- Shop item editor -->
+<div class="editor-bg" id="editor" hidden>
+  <form class="editor" id="itemForm" role="dialog" aria-modal="true" aria-labelledby="editorTitle" novalidate>
+    <h2 id="editorTitle">Add item</h2>
+
+    <label>Section</label>
+    <div class="seg" role="group" aria-label="Section">
+      <button type="button" data-cat="sneakers" aria-pressed="true">Sneakers</button>
+      <button type="button" data-cat="apparel" aria-pressed="false">Apparel</button>
+    </div>
+
+    <label for="iName">Name</label>
+    <input id="iName" class="field" maxlength="80" required placeholder="Jordan 4 Retro &quot;Bred&quot;">
+    <div class="hint"><span></span><span id="iNameCount">0/80</span></div>
+
+    <label for="iDesc">Description <span class="opt">(optional)</span></label>
+    <textarea id="iDesc" class="field" maxlength="1000" placeholder="Condition, colorway, what's in the box…" style="min-height:100px"></textarea>
+    <div class="hint"><span></span><span id="iDescCount">0/1000</span></div>
+
+    <div class="two">
+      <div>
+        <label for="iPrice">Price ($)</label>
+        <input id="iPrice" class="field" inputmode="decimal" required placeholder="220.00">
+      </div>
+      <div></div>
+    </div>
+
+    <label for="iSizes">Sizes <span class="opt">(separate with commas)</span></label>
+    <input id="iSizes" class="field" placeholder="8, 8.5, 9, 9.5, 10">
+    <div class="quick">
+      <button type="button" class="chip" data-sizes="7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 13">Men's shoe sizes</button>
+      <button type="button" class="chip" data-sizes="S, M, L, XL, 2XL">Clothing S–2XL</button>
+      <button type="button" class="chip" data-sizes="">One size</button>
+    </div>
+    <div class="hint"><span id="iSizesHint">Leave empty for one size. For a single pair of shoes, enter just that size.</span></div>
+    <div class="size-pv" id="iSizesPv"></div>
+
+    <label>Photos <span class="opt">(up to 6; the first is the main photo)</span></label>
+    <div class="photos" id="iPhotos"></div>
+    <input type="file" id="iFiles" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+    <label class="check"><input type="checkbox" id="iLight"><span>Photos have a white background<small>Shows the whole photo on white, like the snapback hat.</small></span></label>
+    <label class="check"><input type="checkbox" id="iSold"><span>Sold out<small>Stays in the app, marked sold out, and can't be added to the cart.</small></span></label>
+    <label class="check"><input type="checkbox" id="iHidden"><span>Hide from the app<small>Keeps the item here for later without showing it to customers.</small></span></label>
+
+    <div id="itemMsg" class="msg" hidden></div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" id="saveItem">Save</button>
+      <button class="btn btn-ghost" type="button" id="cancelItem">Cancel</button>
+      <button class="btn btn-danger" type="button" id="deleteItem" hidden>Delete</button>
+    </div>
+  </form>
 </div>
 
 <!-- Confirm -->
@@ -356,7 +498,6 @@ tick(); setInterval(tick, 30000);
 
 /* Photo: shrink big phone photos before upload */
 $("photoDrop").addEventListener("click", () => $("photo").click());
-$("photoDrop").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("photo").click(); } });
 $("photo").addEventListener("change", async () => {
   const f = $("photo").files[0];
   if (!f) return;
@@ -369,7 +510,7 @@ $("photo").addEventListener("change", async () => {
   if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
   photoPreviewUrl = URL.createObjectURL(photoFile);
   $("photoThumb").src = photoPreviewUrl; show($("photoThumb"), true);
-  $("photoText").textContent = "Photo added. Tap to change it.";
+  $("photoText").textContent = "Change photo";
   show($("removePhoto"), true);
   updatePreview();
 });
@@ -377,7 +518,7 @@ $("removePhoto").addEventListener("click", clearPhoto);
 function clearPhoto() {
   photoFile = null; if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl); photoPreviewUrl = null;
   $("photo").value = ""; show($("photoThumb"), false); show($("removePhoto"), false);
-  $("photoText").textContent = "Add a photo, like the new shoes or a flyer";
+  $("photoText").textContent = "Add a photo";
   updatePreview();
 }
 function shrink(file, maxSide, quality) {
@@ -387,7 +528,9 @@ function shrink(file, maxSide, quality) {
       const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
       c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);  // see-through PNGs get a white background, not black
+      ctx.drawImage(img, 0, 0, c.width, c.height);
       c.toBlob((b) => (b ? resolve(b) : reject()), "image/jpeg", quality);
       URL.revokeObjectURL(img.src);
     };
@@ -445,6 +588,270 @@ function ask(title, text, yesLabel) {
     $("confirmNo").onclick = () => done(false);
   });
 }
+/* ===== Tabs: Messages | Shop items ===== */
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => openTab(t.dataset.tab)));
+function openTab(name) {
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+  show($("viewMessages"), name === "messages");
+  show($("viewShop"), name === "shop");
+  if (name === "shop") loadProducts();
+}
+
+/* ===== Shop items ===== */
+const PRODUCT_BUCKET = "product-images";
+const MAX_PHOTOS = 6;
+const CAT_LABEL = { sneakers: "Sneakers", apparel: "Apparel" };
+let products = [];
+let editing = null;      // the product being edited, or null when adding
+let edCat = "sneakers";
+let edPhotos = [];       // [{ url }] for saved photos, [{ file, preview }] for new ones
+let savingItem = false;
+
+async function loadProducts() {
+  const { data, error } = await sb.from("products").select("*").order("sort", { ascending: true }).order("created_at", { ascending: false });
+  if (error) {
+    $("shopList").innerHTML = '<div class="empty">Couldn\'t load shop items. Check your connection and refresh the page.</div>';
+    return;
+  }
+  products = data || [];
+  renderProducts();
+}
+
+function money(n) { return "$" + Number(n).toFixed(2); }
+function sizeText(sizes) {
+  if (!sizes || !sizes.length) return "One size";
+  return sizes.length > 4 ? `Sizes ${sizes[0]}–${sizes[sizes.length - 1]}` : `Size${sizes.length > 1 ? "s" : ""} ${sizes.join(", ")}`;
+}
+
+function renderProducts() {
+  const el = $("shopList");
+  if (!products.length) {
+    el.innerHTML = '<div class="empty">No items yet. Tap <b>+ Add item</b> to put your first pair or shirt in the app.</div>';
+    return;
+  }
+  el.innerHTML = ["sneakers", "apparel"].map((cat) => {
+    const list = products.filter((p) => p.category === cat);
+    if (!list.length) return "";
+    return `<div class="cat-title">${CAT_LABEL[cat]} (${list.length})</div>` + list.map((p, i) => `
+      <div class="p-item">
+        ${p.images && p.images.length
+          ? `<img class="thumb${p.light_bg ? " light" : ""}" src="${esc(p.images[0])}" alt="">`
+          : '<div class="thumb">No photo</div>'}
+        <div>
+          <b>${esc(p.name)}</b>
+          <div class="meta">${money(p.price)} · ${esc(sizeText(p.sizes))}</div>
+          <div class="tags">
+            ${p.hidden ? '<span class="tag hid">Hidden</span>' : '<span class="tag live">In the app</span>'}
+            ${p.sold_out ? '<span class="tag out">Sold out</span>' : ""}
+          </div>
+        </div>
+        <div class="p-btns">
+          <button class="icon-btn" type="button" data-move="up" data-id="${esc(p.id)}" aria-label="Move ${esc(p.name)} up" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button class="icon-btn" type="button" data-move="down" data-id="${esc(p.id)}" aria-label="Move ${esc(p.name)} down" ${i === list.length - 1 ? "disabled" : ""}>↓</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-edit="${esc(p.id)}">Edit</button>
+        </div>
+      </div>`).join("");
+  }).join("");
+}
+
+$("shopList").addEventListener("click", async (e) => {
+  const editBtn = e.target.closest("[data-edit]");
+  if (editBtn) { openEditor(products.find((p) => p.id === editBtn.dataset.edit)); return; }
+  const moveBtn = e.target.closest("[data-move]");
+  if (moveBtn && !moveBtn.disabled) moveProduct(moveBtn.dataset.id, moveBtn.dataset.move);
+});
+
+/* Order within a section: renumber that section and save the ones that changed. */
+async function moveProduct(id, dir) {
+  const p = products.find((x) => x.id === id);
+  const list = products.filter((x) => x.category === p.category);
+  const i = list.indexOf(p), j = dir === "up" ? i - 1 : i + 1;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  const changes = list.map((x, k) => ({ x, sort: (k + 1) * 10 })).filter((c) => c.x.sort !== c.sort);
+  changes.forEach((c) => { c.x.sort = c.sort; });
+  products.sort((a, b) => a.sort - b.sort);
+  renderProducts();
+  const results = await Promise.all(changes.map((c) => sb.from("products").update({ sort: c.sort }).eq("id", c.x.id)));
+  if (results.some((r) => r.error)) note($("shopMsg"), "err", "Couldn't save the new order. Refresh the page and try again.");
+  else $("shopMsg").hidden = true;
+}
+
+/* ----- Editor ----- */
+$("addItemBtn").addEventListener("click", () => openEditor(null));
+$("cancelItem").addEventListener("click", closeEditor);
+$("editor").addEventListener("click", (e) => { if (e.target === $("editor")) closeEditor(); });
+document.querySelectorAll(".seg [data-cat]").forEach((b) => b.addEventListener("click", () => setCat(b.dataset.cat)));
+document.querySelectorAll("[data-sizes]").forEach((b) => b.addEventListener("click", () => { $("iSizes").value = b.dataset.sizes; renderSizes(); }));
+$("iSizes").addEventListener("input", renderSizes);
+$("iName").addEventListener("input", () => { $("iNameCount").textContent = `${$("iName").value.length}/80`; });
+$("iDesc").addEventListener("input", () => { $("iDescCount").textContent = `${$("iDesc").value.length}/1000`; });
+$("iLight").addEventListener("change", renderPhotos);
+
+function setCat(cat) {
+  edCat = cat;
+  document.querySelectorAll(".seg [data-cat]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+}
+
+function parseSizes() {
+  const seen = new Set();
+  return $("iSizes").value.split(",").map((s) => s.trim()).filter((s) => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase()));
+}
+function renderSizes() {
+  const s = parseSizes();
+  $("iSizesPv").innerHTML = s.length ? s.map((x) => `<span>${esc(x)}</span>`).join("") : '<span>One size</span>';
+}
+
+function openEditor(p) {
+  editing = p || null;
+  $("editorTitle").textContent = p ? "Edit item" : "Add item";
+  setCat(p ? p.category : "sneakers");
+  $("iName").value = p ? p.name : "";
+  $("iDesc").value = p ? p.description : "";
+  $("iPrice").value = p ? Number(p.price).toFixed(2) : "";
+  $("iSizes").value = p ? (p.sizes || []).join(", ") : "";
+  $("iLight").checked = !!(p && p.light_bg);
+  $("iSold").checked = !!(p && p.sold_out);
+  $("iHidden").checked = !!(p && p.hidden);
+  clearNewPhotos();
+  edPhotos = p ? (p.images || []).map((url) => ({ url })) : [];
+  show($("deleteItem"), !!p);
+  $("itemMsg").hidden = true;
+  $("iNameCount").textContent = `${$("iName").value.length}/80`;
+  $("iDescCount").textContent = `${$("iDesc").value.length}/1000`;
+  renderSizes(); renderPhotos();
+  show($("editor"), true);
+  $("editor").scrollTop = 0;
+  $("iName").focus();
+}
+function closeEditor() {
+  if (savingItem) return;
+  show($("editor"), false);
+  clearNewPhotos();
+  edPhotos = [];
+}
+function clearNewPhotos() { edPhotos.forEach((ph) => ph.preview && URL.revokeObjectURL(ph.preview)); }
+
+function renderPhotos() {
+  const light = $("iLight").checked;
+  $("iPhotos").innerHTML = edPhotos.map((ph, i) => `
+    <div class="ph${i === 0 ? " main" : ""}${light ? " light" : ""}">
+      <img src="${esc(ph.preview || ph.url)}" alt="Photo ${i + 1}">
+      ${i === 0 ? '<span class="lbl">MAIN</span>' : ""}
+      <div class="ctl">
+        ${i === 0 ? "<span></span>" : `<button type="button" data-main="${i}">Make main</button>`}
+        <button type="button" data-rm="${i}" aria-label="Remove photo ${i + 1}">Remove</button>
+      </div>
+    </div>`).join("") +
+    (edPhotos.length < MAX_PHOTOS ? '<button type="button" class="add-ph" id="addPhotoBtn">+ Add photos</button>' : "");
+}
+$("iPhotos").addEventListener("click", (e) => {
+  if (e.target.closest("#addPhotoBtn")) { $("iFiles").click(); return; }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) {
+    const [ph] = edPhotos.splice(Number(rm.dataset.rm), 1);
+    if (ph.preview) URL.revokeObjectURL(ph.preview);
+    renderPhotos(); return;
+  }
+  const mk = e.target.closest("[data-main]");
+  if (mk) { const [ph] = edPhotos.splice(Number(mk.dataset.main), 1); edPhotos.unshift(ph); renderPhotos(); }
+});
+$("iFiles").addEventListener("change", async () => {
+  const files = Array.from($("iFiles").files).slice(0, MAX_PHOTOS - edPhotos.length);
+  $("iFiles").value = "";
+  let bad = 0;
+  for (const f of files) {
+    try {
+      const file = await shrink(f, 1600, 0.85);
+      edPhotos.push({ file, preview: URL.createObjectURL(file) });
+    } catch { bad++; }
+  }
+  if (bad) note($("itemMsg"), "err", `${bad} photo${bad > 1 ? "s" : ""} couldn't be read. Try JPG or PNG.`);
+  renderPhotos();
+});
+
+function storagePath(url) {
+  const marker = `/storage/v1/object/public/${PRODUCT_BUCKET}/`;
+  const i = url.indexOf(marker);
+  return i === -1 ? null : decodeURIComponent(url.slice(i + marker.length));
+}
+async function removeStoredPhotos(urls) {
+  const paths = urls.map(storagePath).filter(Boolean);
+  if (paths.length) await sb.storage.from(PRODUCT_BUCKET).remove(paths);
+}
+
+$("itemForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (savingItem) return;
+  const name = $("iName").value.trim();
+  const description = $("iDesc").value.trim();
+  const priceText = $("iPrice").value.trim().replace(/[$,\s]/g, "");
+  const price = Number(priceText);
+  const sizes = parseSizes();
+  if (!name) { note($("itemMsg"), "err", "Add a name for the item."); $("iName").focus(); return; }
+  if (!priceText || !isFinite(price) || price < 0 || price >= 100000) { note($("itemMsg"), "err", "Enter a price, like 220 or 39.99."); $("iPrice").focus(); return; }
+  if (sizes.some((s) => s.length > 12)) { note($("itemMsg"), "err", "Each size can be up to 12 characters. Separate sizes with commas."); $("iSizes").focus(); return; }
+  if (sizes.length > 40) { note($("itemMsg"), "err", "That's more than 40 sizes. Remove a few."); return; }
+  if (!edPhotos.length) { note($("itemMsg"), "err", "Add at least one photo so customers can see the item."); return; }
+
+  savingItem = true; $("saveItem").disabled = true; $("saveItem").textContent = "Saving…";
+  const uploaded = [];
+  try {
+    const images = [];
+    for (const ph of edPhotos) {
+      if (ph.url) { images.push(ph.url); continue; }
+      const path = `items/${crypto.randomUUID()}.jpg`;
+      const { error: upErr } = await sb.storage.from(PRODUCT_BUCKET).upload(path, ph.file, { contentType: "image/jpeg", cacheControl: "31536000" });
+      if (upErr) throw new Error("A photo didn't upload. Check your connection and try again.");
+      const url = sb.storage.from(PRODUCT_BUCKET).getPublicUrl(path).data.publicUrl;
+      uploaded.push(url); images.push(url);
+    }
+    const row = {
+      category: edCat, name, description, price: Math.round(price * 100) / 100, sizes, images,
+      light_bg: $("iLight").checked, sold_out: $("iSold").checked, hidden: $("iHidden").checked,
+    };
+    let error;
+    if (editing) {
+      ({ error } = await sb.from("products").update(row).eq("id", editing.id));
+    } else {
+      const top = products.filter((p) => p.category === edCat).reduce((m, p) => Math.min(m, p.sort), 10);
+      row.sort = top - 10;   // new items show first in their section
+      ({ error } = await sb.from("products").insert(row));
+    }
+    if (error) throw new Error("Couldn't save the item. Nothing was changed.");
+    if (editing) {
+      const dropped = (editing.images || []).filter((u) => !images.includes(u));
+      removeStoredPhotos(dropped).catch(() => {});
+    }
+    const wasNew = !editing;
+    savingItem = false;
+    closeEditor();
+    note($("shopMsg"), "ok", wasNew
+      ? `Saved: ${name}${row.hidden ? " (hidden from the app)" : ". It's in the app now"}.`
+      : `Updated: ${name}.`);
+    loadProducts();
+  } catch (err) {
+    if (uploaded.length) removeStoredPhotos(uploaded).catch(() => {});
+    note($("itemMsg"), "err", err.message || "Couldn't save the item.");
+  } finally {
+    savingItem = false; $("saveItem").disabled = false; $("saveItem").textContent = "Save";
+  }
+});
+
+$("deleteItem").addEventListener("click", async () => {
+  if (!editing || savingItem) return;
+  const p = editing;
+  const yes = await ask("Delete this item?", `"${p.name}" will be removed from the app and from this list. To keep it for later, use "Hide from the app" instead.`, "Delete");
+  if (!yes) return;
+  const { error } = await sb.from("products").delete().eq("id", p.id);
+  if (error) { note($("itemMsg"), "err", "Couldn't delete the item. Try again."); return; }
+  removeStoredPhotos(p.images || []).catch(() => {});
+  closeEditor();
+  note($("shopMsg"), "ok", `Deleted: ${p.name}.`);
+  loadProducts();
+});
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("editor").hidden && $("confirm").hidden) closeEditor(); });
 updatePreview();
 </script>
 </body>
